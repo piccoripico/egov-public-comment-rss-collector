@@ -57,5 +57,6 @@ class V03(unittest.TestCase):
         out=Path(self.tmp.name)/'export'
         self.assertEqual(main(['source',str(source_id),str(out),'--db',str(Path(self.tmp.name)/'db')]),0)
         self.assertEqual((out/f'source-{source_id}'/'original.xml').read_bytes(),raw)
-        metadata=json.loads((out/f'source-{source_id}'/'metadata.json').read_text())
+        metadata=json.loads((out/f'source-{source_id}'/'metadata.json').read_text(encoding='utf-8'))
         self.assertEqual(metadata['refs'][0]['case_id'],ID)
+        self.assertEqual(metadata['refs'][0]['metadata']['title'],'試験案件')
